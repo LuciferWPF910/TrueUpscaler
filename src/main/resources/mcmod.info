@@ -1,0 +1,18 @@
+[
+  {
+    "modid": "trueupscaler",
+    "name": "True Upscaler",
+    "description": "Draws the world at a lower resolution and scales it back up with FSR 1, for more FPS when your graphics card is the limit. The HUD and menus stay sharp. Works with OptiFine shader packs. Originally made for the modpack CinderRPG. Discord: https://discord.gg/TPnkWRd",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "url": "https://discord.gg/TPnkWRd",
+    "updateUrl": "",
+    "authorList": [
+      "BigCat Luci aka Lucifer_WPF (BigHat Studios)"
+    ],
+    "credits": "AMD, for FidelityFX Super Resolution 1 (MIT licence)",
+    "logoFile": "",
+    "screenshots": [],
+    "dependencies": []
+  }
+]

@@ -1,0 +1,53 @@
+buildscript {
+    repositories {
+        mavenCentral()
+        maven { url = 'https://maven.minecraftforge.net/' }
+        jcenter()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
+    }
+}
+
+apply plugin: 'net.minecraftforge.gradle.forge'
+
+// Keep in step with TrueUpscaler.VERSION
+version = '0.3.0'
+group = 'bighatstudios.trueupscaler'
+archivesBaseName = 'True_Upscaler-1.12.2'
+
+sourceCompatibility = targetCompatibility = '1.8'
+compileJava {
+    sourceCompatibility = targetCompatibility = '1.8'
+    options.encoding = 'UTF-8'
+}
+
+minecraft {
+    version = '1.12.2-14.23.5.2768'
+    runDir = 'run'
+    mappings = 'snapshot_20171003'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mcversion', project.minecraft.version
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version, 'mcversion': project.minecraft.version
+    }
+    from(sourceSets.main.resources.srcDirs) {
+        exclude 'mcmod.info'
+    }
+}
+
+jar {
+    manifest {
+        attributes 'FMLCorePlugin': 'bighatstudios.trueupscaler.core.TrueUpscalerCore',
+                'FMLCorePluginContainsFMLMod': 'true'
+    }
+}
+
+// The jar manifest is not read when running from the IDE
+runClient {
+    jvmArgs '-Dfml.coreMods.load=bighatstudios.trueupscaler.core.TrueUpscalerCore'
+}
